@@ -1,0 +1,28 @@
+{
+  "name": "chayi",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "bun run dev:api & bun run dev:ui",
+    "dev:api": "cd server && bun --watch src/index.ts",
+    "dev:ui": "cd client && bunx vite",
+    "build": "cd client && bun run build",
+    "start": "cd server && NODE_ENV=production bun src/index.ts",
+    "test": "bun test --cwd server && bun test --cwd client",
+    "test:e2e": "bunx playwright test",
+    "lint": "bunx eslint server/src client/src",
+    "check": "bun run lint && bun test --cwd server && bun test --cwd client"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.59.4",
+    "@typescript-eslint/parser": "^8.59.4",
+    "eslint": "^10.4.0",
+    "typescript-eslint": "^8.59.4"
+  },
+  "type": "module"
+}

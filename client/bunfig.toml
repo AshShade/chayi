@@ -1,0 +1,4 @@
+[test]
+preload = ["./src/__tests__/setup.ts"]
+coverage = true
+coverageThreshold = { line = 95, function = 80, statement = 95 }
